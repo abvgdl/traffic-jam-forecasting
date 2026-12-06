@@ -54,7 +54,7 @@ def make_model(extra_features=(), features=None, c=1.0):
     )
 
 
-def validate_table(table, extra_features=()):
+def validate_table(table, extra_features=(), *, splits=SPLITS):
     required = set(FEATURES + ["timestamp", "split", "y"] + list(extra_features))
     missing = sorted(required.difference(table.columns))
     if missing:
@@ -63,13 +63,13 @@ def validate_table(table, extra_features=()):
         raise ValueError("Missing timestamps, splits, targets or sensor IDs")
     if not table["y"].isin([0, 1]).all():
         raise ValueError("Target y must be binary")
-    if set(table["split"].astype(str)) != set(SPLITS):
-        raise ValueError(f"Expected splits: {SPLITS}")
+    if set(table["split"].astype(str)) != set(splits):
+        raise ValueError(f"Expected splits: {splits}")
     if table.duplicated(["timestamp", "sensor_id"]).any():
         raise ValueError("Duplicate sensor and timestamp pairs")
     starts = table.groupby("split", observed=True)["timestamp"].min()
     ends = table.groupby("split", observed=True)["timestamp"].max()
-    for first, second in zip(SPLITS, SPLITS[1:]):
+    for first, second in zip(splits, splits[1:]):
         if not ends[first] < starts[second]:
             raise ValueError("Splits are not chronological")
         if ends[first] + pd.Timedelta(minutes=30) >= starts[second]:
