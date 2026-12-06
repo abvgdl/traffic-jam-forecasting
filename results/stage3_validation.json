@@ -1,0 +1,306 @@
+{
+  "train": {
+    "rows": 3929611,
+    "positives": 52410
+  },
+  "feature_sets": {
+    "calendar_frequency": [
+      "sensor_id",
+      "weekday",
+      "hour"
+    ],
+    "calendar": [
+      "sensor_id",
+      "weekday",
+      "time_sin",
+      "time_cos",
+      "weekend"
+    ],
+    "calendar_local": [
+      "sensor_id",
+      "weekday",
+      "time_sin",
+      "time_cos",
+      "weekend",
+      "speed",
+      "lag_5",
+      "lag_10",
+      "lag_15",
+      "lag_30",
+      "delta_10",
+      "min_30",
+      "mean_30"
+    ]
+  },
+  "catboost_settings": {
+    "loss_function": "Logloss",
+    "one_hot_max_size": 255,
+    "border_count": 64,
+    "l2_leaf_reg": 3.0,
+    "random_seed": 42,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "trials": [
+    {
+      "model": "calendar",
+      "features": "calendar_frequency",
+      "params": {
+        "smoothing": 40.0
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.17143756263394835
+      }
+    },
+    {
+      "model": "logistic",
+      "features": "calendar_local",
+      "params": {
+        "C": 0.1
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.21168400368640194
+      }
+    },
+    {
+      "model": "logistic",
+      "features": "calendar_local",
+      "params": {
+        "C": 1.0
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.21105050342506332
+      }
+    },
+    {
+      "model": "logistic",
+      "features": "calendar_local",
+      "params": {
+        "C": 10.0
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.21113505252213893
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 5,
+        "learning_rate": 0.07,
+        "iterations": 80
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.21604902910660384
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 5,
+        "learning_rate": 0.07,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.2508789673982389
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 5,
+        "learning_rate": 0.15,
+        "iterations": 80
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.25461136098630854
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 5,
+        "learning_rate": 0.15,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.2925859626385406
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.07,
+        "iterations": 80
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.23453250141780657
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.07,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.2736746920003472
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.15,
+        "iterations": 80
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.2804288892733725
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.15,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.3257062730374085
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.15,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.16836523463237996
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "model": "calendar",
+      "features": "calendar_frequency",
+      "params": {
+        "smoothing": 40.0
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.17143756263394835
+      }
+    },
+    {
+      "model": "logistic",
+      "features": "calendar_local",
+      "params": {
+        "C": 0.1
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.21168400368640194
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.15,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.16836523463237996
+      }
+    },
+    {
+      "model": "catboost",
+      "features": "calendar_local",
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.15,
+        "iterations": 160
+      },
+      "validation": {
+        "rows": 560714,
+        "positives": 6664,
+        "prevalence": 0.011884846820304112,
+        "ap": 0.3257062730374085
+      }
+    }
+  ],
+  "selected": {
+    "model": "catboost",
+    "features": "calendar_local",
+    "params": {
+      "depth": 7,
+      "learning_rate": 0.15,
+      "iterations": 160
+    },
+    "validation": {
+      "rows": 560714,
+      "positives": 6664,
+      "prevalence": 0.011884846820304112,
+      "ap": 0.3257062730374085
+    }
+  }
+}

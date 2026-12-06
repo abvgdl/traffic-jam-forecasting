@@ -95,3 +95,25 @@ python -m src.baseline --extra-features flag_if --metrics results/flag_if_metric
 для встраивания в эксперименты и `run_experiment(table, extra_features=(),
 c_values=(0.1, 1.0, 10.0))` для полного сравнения. Преобразования обучаются
 на train, `C` подбирается на validation; тест не участвует в выборе модели.
+
+## Сравнение моделей на этапе 3
+
+Эксперимент использует общую таблицу из `stage2/eda` (`cb67625`).
+Если таблицы ещё нет, положите исходный файл в `data/metr-la.h5` и
+соберите её из корня репозитория после установки зависимостей:
+
+```bash
+git fetch origin stage2/eda
+git show cb67625:src/prepare_metr_la.py | python -
+python -u -m src.compare_models
+```
+
+Скрипт обучает календарный бейзлайн, логистическую регрессию и CatBoost.
+Все варианты используют одни и те же строки train и validation. Подбор
+идёт по Average Precision на validation. У лучшей конфигурации CatBoost
+дополнительно проверяется вклад локальной истории скоростей.
+
+Настройки и AP каждого прогона сохранены в
+[`results/stage3_validation.json`](results/stage3_validation.json).
+Таблица сравнения и выводы находятся в
+[`notebooks/05_model_selection.ipynb`](notebooks/05_model_selection.ipynb).
