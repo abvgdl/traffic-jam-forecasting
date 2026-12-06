@@ -140,3 +140,57 @@ python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.time
 Ноутбук сохраняет графики и метрики прямо в `03_anomalies.ipynb`.
 Граф нужен для ретроспективной интерпретации примеров. Флаги и логистическая
 регрессия используют локальную историю датчика.
+
+## Календарный baseline и логистическая регрессия
+
+Автор реализации — Maksim Maminev. Метрики в репозитории воспроизведены
+на локальной таблице, собранной по PROJECT.md. После получения таблицы
+участника 1 обновите метрики на ней.
+
+После появления общей таблицы от участника 1 запускайте из корня репозитория:
+
+```bash
+python -m src.baseline
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/02_baseline.ipynb
+```
+
+В `results/baseline_metrics.json` сохраняются AP, доля положительного класса,
+число объектов для validation и test, выбранный по validation коэффициент `C`
+и полный список проверенных значений `C`. В ноутбуке показано сравнение
+календарной модели со скоростной историей. Обе используют одни и те же строки
+из `data/processed/metr_la.parquet` и готовые столбцы `y`, `split`.
+
+Чтобы проверить дополнительный числовой или бинарный признак, добавьте столбец
+в общую таблицу (без изменения `y`, `split` и состава строк), затем выполните:
+
+```bash
+python -m src.baseline --extra-features flag_if --metrics results/flag_if_metrics.json
+```
+
+Для нескольких признаков используйте `--extra-features flag_if flag_mad`.
+В коде доступен интерфейс `make_model(extra_features=(), features=None, c=1.0)`
+для встраивания в эксперименты и `run_experiment(table, extra_features=(),
+c_values=(0.1, 1.0, 10.0))` для полного сравнения. Преобразования обучаются
+на train, `C` подбирается на validation; тест не участвует в выборе модели.
+
+## Сравнение моделей на этапе 3
+
+Эксперимент использует общую таблицу из `stage2/eda` (`cb67625`).
+Если таблицы ещё нет, положите исходный файл в `data/metr-la.h5` и
+соберите её из корня репозитория после установки зависимостей:
+
+```bash
+git fetch origin stage2/eda
+git show cb67625:src/prepare_metr_la.py | python -
+python -u -m src.compare_models
+```
+
+Скрипт обучает календарный бейзлайн, логистическую регрессию и CatBoost.
+Все варианты используют одни и те же строки train и validation. Подбор
+идёт по Average Precision на validation. У лучшей конфигурации CatBoost
+дополнительно проверяется вклад локальной истории скоростей.
+
+Настройки и AP каждого прогона сохранены в
+[`results/stage3_validation.json`](results/stage3_validation.json).
+Таблица сравнения и выводы находятся в
+[`notebooks/05_model_selection.ipynb`](notebooks/05_model_selection.ipynb).

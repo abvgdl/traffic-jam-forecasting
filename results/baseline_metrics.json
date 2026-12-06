@@ -1,0 +1,70 @@
+{
+  "data": "data/processed/metr_la.parquet",
+  "target": "y",
+  "split": "split",
+  "features": [
+    "sensor_id",
+    "weekday",
+    "time_sin",
+    "time_cos",
+    "weekend",
+    "speed",
+    "lag_5",
+    "lag_10",
+    "lag_15",
+    "lag_30",
+    "delta_10",
+    "min_30",
+    "mean_30"
+  ],
+  "extra_features": [],
+  "train": {
+    "rows": 3929611,
+    "positives": 52410,
+    "prevalence": 0.013337198007639942
+  },
+  "calendar": {
+    "validation": {
+      "rows": 560517,
+      "positives": 6664,
+      "prevalence": 0.011889023883307733,
+      "ap": 0.1714389626613942
+    },
+    "test": {
+      "rows": 1027858,
+      "positives": 15041,
+      "prevalence": 0.014633344294639921,
+      "ap": 0.2536559670485291
+    }
+  },
+  "logistic": {
+    "validation": {
+      "rows": 560517,
+      "positives": 6664,
+      "prevalence": 0.011889023883307733,
+      "ap": 0.21168902087154284
+    },
+    "test": {
+      "rows": 1027858,
+      "positives": 15041,
+      "prevalence": 0.014633344294639921,
+      "ap": 0.21422716667306058
+    }
+  },
+  "selected_c": 0.1,
+  "validation_search": [
+    {
+      "C": 0.1,
+      "validation_ap": 0.21168902087154284
+    },
+    {
+      "C": 1.0,
+      "validation_ap": 0.21105529465860448
+    },
+    {
+      "C": 10.0,
+      "validation_ap": 0.21113999237746603
+    }
+  ],
+  "validation_ap_gain": 0.040250058210148654
+}
