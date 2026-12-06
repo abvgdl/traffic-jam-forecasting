@@ -116,7 +116,7 @@ python -m src.baseline --data data/processed/metr_la_neighbors.parquet \
 
 Полный список столбцов — `src.features_neighbors.NEIGHBOR_FEATURES`.
 
-## Распределение работы
+## Распределение работы на этапе 2
 
 - Участник 1 проверяет данные, строит цель, локальные признаки и временное разбиение.
 - Участник 2 готовит дорожный граф и проверяет пользу входящих и исходящих соседей.
@@ -173,24 +173,31 @@ python -m src.baseline --extra-features flag_if --metrics results/flag_if_metric
 c_values=(0.1, 1.0, 10.0))` для полного сравнения. Преобразования обучаются
 на train, `C` подбирается на validation; тест не участвует в выборе модели.
 
-## Сравнение моделей на этапе 3
+## Отбор признаков на этапе 3
 
-Эксперимент использует общую таблицу из `stage2/eda` (`cb67625`).
-Если таблицы ещё нет, положите исходный файл в `data/metr-la.h5` и
-соберите её из корня репозитория после установки зависимостей:
+1. Участник 1 подготовил разметку, локальные признаки и временное разбиение,
+   а также признаки соседей по направленным рёбрам DCRNN.
+2. Участник 2 реализовал сравнение календарного бейзлайна, логистической
+   регрессии и CatBoost и подготовил сетку гиперпараметров.
+3. Участник 3 сравнил четыре набора признаков CatBoost с фиксированными
+   настройками, проверил ключи и доступность замеров, собрал таблицу и
+   применил сетку участника 2 к выбранному набору.
+
+Запустите из корня после установки зависимостей и загрузки `data/metr-la.h5`:
 
 ```bash
-git fetch origin stage2/eda
-git show cb67625:src/prepare_metr_la.py | python -
-python -u -m src.compare_models
+source .venv/bin/activate
+curl -fLsS https://raw.githubusercontent.com/liyaguang/DCRNN/master/data/sensor_graph/distances_la_2012.csv -o data/distances_la_2012.csv
+python -m src.prepare_metr_la
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/05_model_selection.ipynb
 ```
 
-Скрипт обучает календарный бейзлайн, логистическую регрессию и CatBoost.
-Все варианты используют одни и те же строки train и validation. Подбор
-идёт по Average Precision на validation. У лучшей конфигурации CatBoost
-дополнительно проверяется вклад локальной истории скоростей.
+Если есть актуальная общая таблица, пропустите команду её сборки. Для замены
+таблицы старого формата запустите `python -m src.prepare_metr_la --overwrite`.
+Ноутбук строит признаки соседей в памяти и сравнивает модели на одних и тех же
+строках train и validation. Итоговый AP и параметры сохранены в
+[ноутбуке](notebooks/05_model_selection.ipynb). Краткие выводы приведены в [отчёте для LMS](reports/stage3_lms.md).
+Тестовая оценка запланирована на этапе 4.
 
-Настройки и AP каждого прогона сохранены в
+Исходное сравнение моделей участника 2 сохранено в
 [`results/stage3_validation.json`](results/stage3_validation.json).
-Таблица сравнения и выводы находятся в
-[`notebooks/05_model_selection.ipynb`](notebooks/05_model_selection.ipynb).

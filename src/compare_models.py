@@ -73,13 +73,13 @@ def catboost_pool(frame, features, threads):
     return Pool(columns, label=frame["y"], cat_features=CATEGORICAL, thread_count=threads)
 
 
-def search_catboost(train, validation, threads, report):
-    train_pool = catboost_pool(train, FEATURES, threads)
-    validation_pool = catboost_pool(validation, FEATURES, threads)
+def search_catboost(train, validation, threads, report, *, features=FEATURES, feature_name="calendar_local"):
+    train_pool = catboost_pool(train, features, threads)
+    validation_pool = catboost_pool(validation, features, threads)
     trials = []
     for depth, learning_rate in product(CATBOOST_DEPTHS, CATBOOST_RATES):
         params = {"depth": depth, "learning_rate": learning_rate}
-        report(f"Fitting CatBoost on calendar and local features: {params}")
+        report(f"Fitting CatBoost on {feature_name}: {params}")
         model = CatBoostClassifier(
             **CATBOOST_SETTINGS, **params, iterations=max(CATBOOST_ITERATIONS), thread_count=threads,
         ).fit(train_pool)
@@ -88,7 +88,7 @@ def search_catboost(train, validation, threads, report):
                 validation_pool, ntree_end=iterations, thread_count=threads,
             )[:, 1]
             trials.append(record_trial(
-                "catboost", "calendar_local", {**params, "iterations": iterations},
+                "catboost", feature_name, {**params, "iterations": iterations},
                 validation, probability, report,
             ))
     return trials
