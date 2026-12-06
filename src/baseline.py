@@ -20,7 +20,8 @@ LOCAL_NUMERIC = [
 ]
 FEATURES = CATEGORICAL + CALENDAR_NUMERIC + LOCAL_NUMERIC
 SPLITS = ("train", "validation", "test")
-NON_FEATURE_COLUMNS = {"y", "split", "timestamp"}
+NON_FEATURE_COLUMNS = {"y", "target", "onset_min", "split", "timestamp"}
+ANOMALY_FLAGS = {"flag_mad", "flag_if"}
 
 
 def make_model(extra_features=(), features=None, c=1.0):
@@ -31,7 +32,8 @@ def make_model(extra_features=(), features=None, c=1.0):
     if forbidden:
         raise ValueError(f"Columns are reserved for labeling or splitting: {forbidden}")
     categorical = [column for column in CATEGORICAL if column in selected]
-    numeric = [column for column in selected if column not in categorical]
+    flags = [column for column in selected if column in ANOMALY_FLAGS]
+    numeric = [column for column in selected if column not in categorical and column not in ANOMALY_FLAGS]
     transforms = []
     if categorical:
         transforms.append(("categorical", OneHotEncoder(handle_unknown="ignore"), categorical))
@@ -41,6 +43,8 @@ def make_model(extra_features=(), features=None, c=1.0):
             make_pipeline(SimpleImputer(strategy="median"), StandardScaler()),
             numeric,
         ))
+    if flags:
+        transforms.append(("flags", "passthrough", flags))
     if not transforms:
         raise ValueError("At least one feature is required")
     preprocessing = ColumnTransformer(transforms, sparse_threshold=1.0)
