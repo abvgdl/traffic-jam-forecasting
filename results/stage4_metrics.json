@@ -1,0 +1,468 @@
+{
+  "stage3_validation_ap": 0.427776,
+  "catboost_params": {
+    "loss_function": "Logloss",
+    "one_hot_max_size": 255,
+    "border_count": 64,
+    "l2_leaf_reg": 3.0,
+    "random_seed": 42,
+    "allow_writing_files": false,
+    "verbose": false,
+    "depth": 7,
+    "learning_rate": 0.15,
+    "iterations": 160,
+    "thread_count": 6
+  },
+  "logistic_C": 0.1,
+  "calendar_smoothing": 40.0,
+  "features": {
+    "calendar": [
+      "sensor_id",
+      "weekday",
+      "hour"
+    ],
+    "logistic": [
+      "sensor_id",
+      "weekday",
+      "time_sin",
+      "time_cos",
+      "weekend",
+      "speed",
+      "lag_5",
+      "lag_10",
+      "lag_15",
+      "lag_30",
+      "delta_10",
+      "min_30",
+      "mean_30"
+    ],
+    "cat_local": [
+      "sensor_id",
+      "weekday",
+      "time_sin",
+      "time_cos",
+      "weekend",
+      "speed",
+      "lag_5",
+      "lag_10",
+      "lag_15",
+      "lag_30",
+      "delta_10",
+      "min_30",
+      "mean_30"
+    ],
+    "cat_both": [
+      "sensor_id",
+      "weekday",
+      "time_sin",
+      "time_cos",
+      "weekend",
+      "speed",
+      "lag_5",
+      "lag_10",
+      "lag_15",
+      "lag_30",
+      "delta_10",
+      "min_30",
+      "mean_30",
+      "nbr_in_degree",
+      "nbr_in_known",
+      "nbr_in_speed_mean",
+      "nbr_in_speed_min",
+      "nbr_in_speed_nearest",
+      "nbr_in_delta10_mean",
+      "nbr_in_delta10_min",
+      "nbr_out_degree",
+      "nbr_out_known",
+      "nbr_out_speed_mean",
+      "nbr_out_speed_min",
+      "nbr_out_speed_nearest",
+      "nbr_out_delta10_mean",
+      "nbr_out_delta10_min"
+    ]
+  },
+  "test": {
+    "calendar": {
+      "rows": 1027656,
+      "positives": 15041,
+      "prevalence": 0.0146362206808504,
+      "ap": 0.25365723956208985
+    },
+    "logistic": {
+      "rows": 1027656,
+      "positives": 15041,
+      "prevalence": 0.0146362206808504,
+      "ap": 0.21423008233278368
+    },
+    "cat_local": {
+      "rows": 1027656,
+      "positives": 15041,
+      "prevalence": 0.0146362206808504,
+      "ap": 0.34114942012549526
+    },
+    "cat_both": {
+      "rows": 1027656,
+      "positives": 15041,
+      "prevalence": 0.0146362206808504,
+      "ap": 0.4366707857051393
+    }
+  },
+  "delta_ap": 0.09552136557964402,
+  "groups": [
+    {
+      "group": "Будни",
+      "rows": 811469,
+      "positives": 13311,
+      "prevalence": 0.016403584117199794,
+      "calendar": 0.2698390286564636,
+      "logistic": 0.21587411314476687,
+      "cat_local": 0.3577972835015669,
+      "cat_both": 0.45398191562887297,
+      "delta_ap": 0.09618463212730605
+    },
+    {
+      "group": "Выходные",
+      "rows": 216187,
+      "positives": 1730,
+      "prevalence": 0.008002331315018941,
+      "calendar": 0.1207841657077957,
+      "logistic": 0.20596240608340866,
+      "cat_local": 0.20695159488310502,
+      "cat_both": 0.29174340323577125,
+      "delta_ap": 0.08479180835266623
+    },
+    {
+      "group": "Часы пик",
+      "rows": 211939,
+      "positives": 6090,
+      "prevalence": 0.028734683092776696,
+      "calendar": 0.2854240425822145,
+      "logistic": 0.2587474174504988,
+      "cat_local": 0.3653377745020077,
+      "cat_both": 0.4644330376633031,
+      "delta_ap": 0.09909526316129541
+    },
+    {
+      "group": "Вне пика",
+      "rows": 815717,
+      "positives": 8951,
+      "prevalence": 0.010973168390507982,
+      "calendar": 0.23093754939177172,
+      "logistic": 0.2037480831611912,
+      "cat_local": 0.3244340056348683,
+      "cat_both": 0.4174579652968843,
+      "delta_ap": 0.09302395966201599
+    }
+  ],
+  "operating_point": {
+    "threshold": 0.180540924001431,
+    "validation_f1": 0.4512420447546705,
+    "validation_precision": 0.414769153352623,
+    "validation_recall": 0.4947478991596639,
+    "validation_ap": 0.42777625113804746
+  },
+  "test_alarm_rows": {
+    "tp": 7651,
+    "fp": 10701,
+    "fn": 7390,
+    "tn": 1001914,
+    "precision": 0.41690278988666085,
+    "recall": 0.508676284821488,
+    "f1": 0.45823975084598567
+  },
+  "test_episodes": {
+    "episodes": 4683,
+    "detected": 3624,
+    "episode_recall": 0.7738629083920564,
+    "median_lead_min": 15.0,
+    "alert_series": 9274,
+    "false_alert_series": 5346,
+    "sensor_days": 4886,
+    "false_alerts_per_sensor_day": 1.0941465411379452
+  },
+  "global_shap": {
+    "time_cos": 1.0836612132438135,
+    "speed": 0.2967916088271026,
+    "time_sin": 0.27150902658934983,
+    "min_30": 0.23072630233860936,
+    "sensor_id": 0.2139080043378616,
+    "nbr_in_speed_min": 0.17404602975272446,
+    "nbr_out_delta10_min": 0.16831447327544385,
+    "nbr_out_speed_nearest": 0.13696562191896944,
+    "weekend": 0.13305275393427238,
+    "nbr_out_speed_mean": 0.1254257458652404,
+    "delta_10": 0.11807014031659753,
+    "nbr_in_degree": 0.10865296375279422,
+    "nbr_out_degree": 0.09194513505000773,
+    "nbr_in_speed_mean": 0.08934452889975526,
+    "nbr_out_speed_min": 0.08699718990964841,
+    "lag_15": 0.05315831259336505,
+    "nbr_out_delta10_mean": 0.05290687050591041,
+    "nbr_in_delta10_min": 0.029760400925383006,
+    "nbr_in_speed_nearest": 0.023126243096181043,
+    "weekday": 0.013129732943669975,
+    "lag_10": 0.006013748896008596,
+    "lag_30": 0.004746274130023914,
+    "mean_30": 0.004295340965057325,
+    "nbr_in_delta10_mean": 0.0029974939019090396,
+    "lag_5": 0.0021744984916105595,
+    "nbr_in_known": 0.0,
+    "nbr_out_known": 0.0
+  },
+  "examples": [
+    {
+      "case": "TP",
+      "sensor": "765171",
+      "timestamp": "2012-06-26 06:00:00",
+      "label": 1,
+      "p_catboost": 0.9913142096914996,
+      "p_logistic": 0.13600868156426896,
+      "lime_r2": 0.5698924238964466,
+      "lime_p": 0.8542665453044798,
+      "explanations": {
+        "SHAP": [
+          [
+            "time_sin",
+            2.4781503949292127
+          ],
+          [
+            "time_cos",
+            1.7293478070919608
+          ],
+          [
+            "sensor_id",
+            1.5478540142373047
+          ]
+        ],
+        "LIME": [
+          [
+            "time_sin",
+            0.5008717541303545
+          ],
+          [
+            "sensor_id",
+            0.33326388670257057
+          ],
+          [
+            "time_cos",
+            0.17478875926376042
+          ]
+        ],
+        "Logistic": [
+          [
+            "speed",
+            1.7656855943925869
+          ],
+          [
+            "min_30",
+            0.7952689745576532
+          ],
+          [
+            "delta_10",
+            0.7316601452585344
+          ]
+        ]
+      }
+    },
+    {
+      "case": "FP",
+      "sensor": "717461",
+      "timestamp": "2012-06-21 06:45:00",
+      "label": 0,
+      "p_catboost": 0.9495184271113786,
+      "p_logistic": 0.4990135870468168,
+      "lime_r2": 0.39664938079806733,
+      "lime_p": 0.8142514734157397,
+      "explanations": {
+        "SHAP": [
+          [
+            "time_cos",
+            1.410605354311423
+          ],
+          [
+            "sensor_id",
+            1.2873991624762664
+          ],
+          [
+            "speed",
+            1.1260441031328163
+          ]
+        ],
+        "LIME": [
+          [
+            "time_cos",
+            0.2515427678834431
+          ],
+          [
+            "sensor_id",
+            0.1948659653343775
+          ],
+          [
+            "speed",
+            0.17217795892922017
+          ]
+        ],
+        "Logistic": [
+          [
+            "sensor_id",
+            2.717414174827813
+          ],
+          [
+            "speed",
+            1.255934874308816
+          ],
+          [
+            "delta_10",
+            0.9538735710712406
+          ]
+        ]
+      }
+    },
+    {
+      "case": "FN",
+      "sensor": "763995",
+      "timestamp": "2012-06-15 01:55:00",
+      "label": 1,
+      "p_catboost": 6.433276633781733e-05,
+      "p_logistic": 0.00401964861804135,
+      "lime_r2": 0.05044120718894873,
+      "lime_p": -0.0016763268977822744,
+      "explanations": {
+        "SHAP": [
+          [
+            "time_cos",
+            -1.3312638294393926
+          ],
+          [
+            "time_sin",
+            -0.46097383456131774
+          ],
+          [
+            "speed",
+            -0.2820196859546381
+          ]
+        ],
+        "LIME": [
+          [
+            "time_cos",
+            -0.006816847673559049
+          ],
+          [
+            "time_sin",
+            -0.005630723656092309
+          ],
+          [
+            "sensor_id",
+            0.002832579899009626
+          ]
+        ],
+        "Logistic": [
+          [
+            "sensor_id",
+            1.6270292310264205
+          ],
+          [
+            "time_cos",
+            -0.93036235790967
+          ],
+          [
+            "weekday",
+            -0.5140835709477878
+          ]
+        ]
+      }
+    },
+    {
+      "case": "TN",
+      "sensor": "767585",
+      "timestamp": "2012-06-24 05:55:00",
+      "label": 0,
+      "p_catboost": 6.042619324987401e-06,
+      "p_logistic": 0.0003045807423016094,
+      "lime_r2": 0.041680785037155,
+      "lime_p": -0.0007993514868845173,
+      "explanations": {
+        "SHAP": [
+          [
+            "time_sin",
+            -2.6346854034143465
+          ],
+          [
+            "weekend",
+            -1.5408175521282246
+          ],
+          [
+            "time_cos",
+            0.9900638058971083
+          ]
+        ],
+        "LIME": [
+          [
+            "weekend",
+            -0.0018463987711711074
+          ],
+          [
+            "speed",
+            -0.0013474008269624752
+          ],
+          [
+            "time_sin",
+            -0.0012411175933269443
+          ]
+        ],
+        "Logistic": [
+          [
+            "weekday",
+            -0.9624494348036184
+          ],
+          [
+            "sensor_id",
+            -0.6201713569458623
+          ],
+          [
+            "speed",
+            -0.5992693406930435
+          ]
+        ]
+      }
+    }
+  ],
+  "error_profiles": [
+    {
+      "case": "FP",
+      "local_t": 50.55555725097656,
+      "future_min": 31.14285659790039,
+      "future": [
+        31.14285659790039,
+        36.11111068725586,
+        41.625,
+        58.11111068725586,
+        62.875,
+        59.75
+      ],
+      "onset_min": null,
+      "neighbor_t": {
+        "in": 67.37777709960938,
+        "out": 44.79999923706055
+      }
+    },
+    {
+      "case": "FN",
+      "local_t": 66.77777862548828,
+      "future_min": 4.44444465637207,
+      "future": [
+        45.44444274902344,
+        27.625,
+        13.88888931274414,
+        16.399999618530273,
+        4.44444465637207,
+        65.0
+      ],
+      "onset_min": 10,
+      "neighbor_t": {
+        "in": 60.888893127441406,
+        "out": 62.73333740234375
+      }
+    }
+  ]
+}
